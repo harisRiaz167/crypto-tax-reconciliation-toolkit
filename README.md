@@ -2,7 +2,7 @@
 
 A small Python toolkit for reconciling US Form 1099-DA style broker reports against exchange and crypto tax software transaction exports. It flags missing cost basis, proceeds and quantity mismatches, and disposals that appear on one side but not the other, then produces a summary a reviewer can act on.
 
-I built the production version of this workflow inside a US crypto tax practice, where reconciliation went from about a day per client to roughly five minutes. This repository is a clean, open implementation of the same idea using synthetic sample data only. No client data, no firm systems, nothing proprietary.
+This is an independent open source project built on general, publicly documented concepts: the fields a Form 1099-DA reports and the standard idea of matching two exports of the same activity. It uses synthetic sample data only, with invented names and amounts. It is not related to, derived from, or a copy of any employer or client system, workflow or internal logic.
 
 > This tool helps you find discrepancies between two data sources. It is not tax advice and it does not prepare a tax return. Review every flagged item with a qualified tax professional.
 
@@ -91,7 +91,7 @@ print(f"{len(broker_rows)} broker disposals, {len(missing_basis)} missing cost b
 - [ ] Mismatch classification and reviewer summary
 - [ ] Report writers: CSV, JSON and Markdown
 - [ ] Command line interface
-- [ ] Koinly style export column mapping
+- [ ] Generic tax software export column mapping
 - [ ] Release v0.1.0
 
 ## License
