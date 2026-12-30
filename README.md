@@ -74,20 +74,31 @@ python -m pytest
 Loading the sample data from Python:
 
 ```python
-from crypto_tax_recon import load_broker_proceeds, load_exchange_transactions
+from crypto_tax_recon import (
+    load_broker_proceeds,
+    load_exchange_transactions,
+    match_disposals,
+)
 
 broker_rows = load_broker_proceeds("samples/broker_1099da_sample.csv")
 exchange_rows = load_exchange_transactions("samples/exchange_export_sample.csv")
 
 missing_basis = [r for r in broker_rows if r.cost_basis_usd is None]
 print(f"{len(broker_rows)} broker disposals, {len(missing_basis)} missing cost basis")
+
+result = match_disposals(broker_rows, exchange_rows)
+print(
+    f"{len(result.pairs)} paired, "
+    f"{len(result.unmatched_broker)} broker only, "
+    f"{len(result.unmatched_exchange)} exchange only"
+)
 ```
 
 ## Roadmap
 
 - [x] Core record models and CSV loaders with strict validation
 - [x] Synthetic sample data covering the common mismatch cases
-- [ ] Matching engine with date window and quantity tolerance
+- [x] Matching engine with date window and quantity tolerance
 - [ ] Mismatch classification and reviewer summary
 - [ ] Report writers: CSV, JSON and Markdown
 - [ ] Command line interface
