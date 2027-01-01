@@ -75,6 +75,7 @@ Loading the sample data from Python:
 
 ```python
 from crypto_tax_recon import (
+    classify,
     load_broker_proceeds,
     load_exchange_transactions,
     match_disposals,
@@ -92,6 +93,15 @@ print(
     f"{len(result.unmatched_broker)} broker only, "
     f"{len(result.unmatched_exchange)} exchange only"
 )
+
+classified = classify(result)
+print(
+    f"{len(classified.clean_pairs)} clean pairs, "
+    f"{len(classified.flagged_pairs)} flagged for review"
+)
+for item in classified.flagged_pairs:
+    issues = ", ".join(issue.value for issue in item.issues)
+    print(f"{item.pair.broker.asset} {item.pair.broker.date_sold}: {issues}")
 ```
 
 ## Roadmap
@@ -99,7 +109,8 @@ print(
 - [x] Core record models and CSV loaders with strict validation
 - [x] Synthetic sample data covering the common mismatch cases
 - [x] Matching engine with date window and quantity tolerance
-- [ ] Mismatch classification and reviewer summary
+- [x] Mismatch classification: missing cost basis, proceeds and quantity mismatches, one-sided disposals
+- [ ] Reviewer summary with counts and totals per class
 - [ ] Report writers: CSV, JSON and Markdown
 - [ ] Command line interface
 - [ ] Generic tax software export column mapping
